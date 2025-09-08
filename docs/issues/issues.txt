@@ -1,0 +1,5 @@
+
+
+quero implementar o template https://github.com/cenksari/react-ticketing-website-template para a camada visual (frontend).
+priorize os menus, templates, e demais funcionalidades do frontend.
+vamos aos poucos adaptar do que ja temos de backend para fazer sentido com o frontend.

@@ -1,0 +1,20 @@
+schema: 1
+story: '1.2'
+gate: CONCERNS
+status_reason: 'All ACs met with comprehensive Docker setup, but missing container runtime validation and dependency security review.'
+reviewer: 'Quinn'
+updated: '2025-08-29T14:20:00Z'
+top_issues:
+  - id: 'TEST-001'
+    severity: medium
+    finding: 'No automated tests for Docker container startup and connectivity'
+    suggested_action: 'Add integration tests to verify containers can start and communicate'
+  - id: 'SEC-001'
+    severity: low
+    finding: 'Development environment uses hardcoded credentials in docker-compose.yml'
+    suggested_action: 'Document security implications of dev credentials in README'
+  - id: 'REL-001'
+    severity: low
+    finding: 'No health checks configured for application containers'
+    suggested_action: 'Add HEALTHCHECK instructions to Dockerfiles for reliability'
+waiver: { active: false }

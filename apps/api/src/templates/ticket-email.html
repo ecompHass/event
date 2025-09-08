@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Ingresso - {{eventName}}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #2563eb;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 20px;
+        }
+        .ticket-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .ticket-info h3 {
+            margin-top: 0;
+            color: #2563eb;
+            font-size: 18px;
+        }
+        .event-details {
+            margin: 20px 0;
+        }
+        .event-details strong {
+            color: #1f2937;
+        }
+        .qr-code-container {
+            text-align: center;
+            background-color: #ffffff;
+            border: 2px dashed #e5e7eb;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .qr-code-container h3 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .qr-code {
+            display: inline-block;
+            padding: 10px;
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+        .instructions {
+            background-color: #fef3c7;
+            border: 1px solid #f59e0b;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .instructions h4 {
+            color: #92400e;
+            margin-top: 0;
+        }
+        .instructions ul {
+            color: #92400e;
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .participant-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 0;
+                box-shadow: none;
+            }
+            .header {
+                padding: 20px 15px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 30px 15px;
+            }
+            .qr-code-container {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Inscrição Confirmada!</h1>
+        </div>
+        
+        <div class="content">
+            <div class="ticket-info">
+                <h3>Seu Ingresso Digital</h3>
+                <p class="participant-name">{{participantName}}</p>
+                <p>Sua inscrição para <strong>{{eventName}}</strong> foi confirmada com sucesso!</p>
+            </div>
+
+            <div class="event-details">
+                <h3>📅 Detalhes do Evento</h3>
+                <p><strong>Nome:</strong> {{eventName}}</p>
+                <p><strong>Data e Hora:</strong> {{eventDate}}</p>
+                <p><strong>Local:</strong> {{eventLocation}}</p>
+                {{#eventDescription}}
+                <p><strong>Descrição:</strong> {{eventDescription}}</p>
+                {{/eventDescription}}
+            </div>
+
+            <div class="qr-code-container">
+                <h3>🎫 Seu QR Code de Entrada</h3>
+                <div class="qr-code">
+                    <img src="{{qrCodeDataURL}}" alt="QR Code do Ingresso" style="max-width: 250px; height: auto;">
+                </div>
+                <p><small>Apresente este QR Code na entrada do evento</small></p>
+            </div>
+
+            <div class="instructions">
+                <h4>📋 Instruções Importantes</h4>
+                <ul>
+                    <li>Guarde este e-mail com cuidado - é seu ingresso oficial</li>
+                    <li>Apresente o QR Code acima na entrada do evento</li>
+                    <li>Você pode mostrar direto do celular ou imprimir este e-mail</li>
+                    <li>Chegue com antecedência para evitar filas</li>
+                    <li>Em caso de dúvidas, entre em contato conosco</li>
+                </ul>
+            </div>
+
+            <p><strong>Número da Inscrição:</strong> {{enrollmentId}}</p>
+            <p><strong>Data da Inscrição:</strong> {{enrollmentDate}}</p>
+        </div>
+
+        <div class="footer">
+            <p>Este é um e-mail automático. Não responda a esta mensagem.</p>
+            <p>© 2025 Plataforma de Eventos Cristãos - Todos os direitos reservados</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__MCP_DOCKER__kubectl_get",
+      "mcp__MCP_DOCKER__kubectl_context",
+      "Bash(kubectl get pods:*)",
+      "Bash(echo:*)",
+      "Bash(kubectl config:*)",
+      "mcp__MCP_DOCKER__resolve-library-id",
+      "mcp__MCP_DOCKER__get-library-docs",
+      "mcp__MCP_DOCKER__kubectl_generic",
+      "Bash(KUBECONFIG=~/.kube/config kubectl top *)"
+    ],
+    "deny": [],
+    "ask": [],
+    "additionalDirectories": [
+      "/Users/hass/.kube"
+    ]
+  }
+}

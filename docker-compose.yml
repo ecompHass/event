@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: event-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: event_platform
+      POSTGRES_USER: event_user
+      POSTGRES_PASSWORD: event_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/db/init:/docker-entrypoint-initdb.d
+    networks:
+      - event-network
+
+  # Redis for sessions and caching
+  redis:
+    image: redis:7-alpine
+    container_name: event-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - event-network
+
+  # API Backend
+  api:
+    build: 
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    container_name: event-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://event_user:event_password@postgres:5432/event_platform
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=event_platform
+      - DB_USER=event_user
+      - DB_PASSWORD=event_password
+      - REDIS_URL=redis://redis:6379
+      - FRONTEND_URL=http://localhost:3000
+      - JWT_SECRET=dev-jwt-secret-key
+      - QR_SIGNATURE_SECRET=dev-qr-signature-secret-key-for-local-development
+      - LOG_LEVEL=info
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./packages/shared-types/src:/app/packages/shared-types/src
+      - ./apps/api/logs:/app/apps/api/logs
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - event-network
+
+  # Frontend Web App
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.dev
+    container_name: event-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./packages/shared-types/src:/app/packages/shared-types/src
+      - ./apps/web/public:/app/apps/web/public
+    depends_on:
+      - api
+    networks:
+      - event-network
+
+  # MailHog for email testing
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: event-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web interface
+    networks:
+      - event-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  event-network:
+    driver: bridge

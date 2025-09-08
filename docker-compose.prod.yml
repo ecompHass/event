@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # API Backend (Production)
+  api:
+    build: 
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: event-api-prod
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://event_user:event_password@postgres:5432/event_platform
+      - REDIS_URL=redis://redis:6379
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - event-network
+
+  # Frontend Web App (Production)
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: event-web-prod
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    depends_on:
+      - api
+    networks:
+      - event-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: event-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: event_platform
+      POSTGRES_USER: event_user
+      POSTGRES_PASSWORD: event_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - event-network
+
+  # Redis for sessions and caching
+  redis:
+    image: redis:7-alpine
+    container_name: event-redis-prod
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - event-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  event-network:
+    driver: bridge
